@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bite | Sweet Delights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS SECTION --- */
+        :root {
+            --primary-pink: #ff85a2;
+            --dark-pink: #f06292;
+            --bg: #fff5f7;
+            --text: #4a4a4a;
+            --card: #ffffff;
+            --transition: all 0.3s ease;
+        }
+        .dark-mode {
+            --bg: #2d1b1e;
+            --text: #ffe0e6;
+            --card: #3d262a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            transition: var(--transition);
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: var(--card);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .logo { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--dark-pink); }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
+        .nav-links a:hover { color: var(--primary-pink); }
+        #theme-toggle { cursor: pointer; border: none; background: var(--primary-pink); color: white; padding: 8px 15px; border-radius: 20px; }
+
+        /* Sections */
+        .container { padding: 80px 8%; }
+        .section-title { margin-bottom: 40px; font-size: 2.5rem; text-align: center; color: var(--dark-pink); font-family: 'Dancing Script', cursive; }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1964&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+        .hero h1 { font-family: 'Dancing Script', cursive; font-size: 5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+
+        /* About Us */
+        .about-content { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-text { flex: 1; min-width: 300px; line-height: 1.8; }
+        .about-img { flex: 1; min-width: 300px; border-radius: 20px; overflow: hidden; box-shadow: 10px 10px 0 var(--primary-pink); }
+        .about-img img { width: 100%; display: block; }
+
+        /* Menu Selection */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        .menu-item { background: var(--card); padding: 15px; border-radius: 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: var(--transition); }
+        .menu-item:hover { transform: translateY(-10px); }
+        .menu-item img { width: 100%; height: 180px; border-radius: 15px; margin-bottom: 15px; object-fit: cover; }
+        .menu-item h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .menu-item p { color: var(--primary-pink); font-weight: 600; }
+
+        /* Reservation & Video Section */
+        .res-video-wrapper {
+            display: flex; flex-wrap: wrap; background: var(--card); border-radius: 30px; overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .res-video-box, .res-form-box { flex: 1; min-width: 320px; }
+        .res-video-box { position: relative; background: #000; min-height: 400px; }
+        .res-video-box video { width: 100%; height: 100%; object-fit: cover; }
+        #audio-control {
+            position: absolute; bottom: 20px; right: 20px; background: rgba(255, 133, 162, 0.8);
+            color: white; border: none; padding: 10px 15px; border-radius: 50px; cursor: pointer;
+            backdrop-filter: blur(5px); font-weight: 600; transition: 0.3s;
+        }
+        .res-form-box { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        input, textarea {
+            width: 100%; padding: 12px; margin: 10px 0; border: 2px solid #eee; border-radius: 10px;
+            background: transparent; color: var(--text); font-family: inherit;
+        }
+        .btn-submit {
+            width: 100%; padding: 15px; border: none; border-radius: 10px;
+            background: var(--dark-pink); color: white; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background: var(--primary-pink); letter-spacing: 1px; }
+
+        /* Contact & Location */
+        .contact-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .contact-info { background: var(--card); padding: 30px; border-radius: 20px; }
+        .info-item { margin-bottom: 20px; }
+        .info-item h4 { color: var(--dark-pink); margin-bottom: 5px; }
+        .map-box { border-radius: 20px; overflow: hidden; height: 300px; background: #e0e0e0; position: relative; }
+        .map-placeholder { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Feedback */
+        .emoji-wrap { font-size: 2.5rem; margin: 15px 0; text-align: center;}
+        .emoji { cursor: pointer; opacity: 0.4; transition: 0.3s; padding: 0 5px; }
+        .emoji.selected { opacity: 1; transform: scale(1.3); }
+        .hidden { display: none; }
+        .thanks-box { text-align: center; color: var(--dark-pink); animation: pop 0.5s ease; }
+        @keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        footer { text-align: center; padding: 40px; background: var(--card); margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Tasty Bite</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#reservation">Reservation</a></li>
+            <li><a href="#contact">Contact</a></li>
+             <li><a href="#feedback">Feedback</a></li>
+        </ul>
+        <button id="theme-toggle">🌓 Toggle Mode</button>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>Sweetest Moments</h1>
+        <p>Handcrafted Desserts for Every Craving</p>
+    </header>
+
+    <section id="about" class="container">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Baking with Love since 2010</h3>
+                <p>At Tasty Bite, we believe that every dessert tells a story. What started as a small family kitchen has grown into a beloved local patisserie. We use only the finest organic ingredients, locally sourced fruits, and premium Belgian chocolate to create our masterpieces.</p>
+                <p>Whether it's your wedding day or just a Tuesday afternoon craving, we are here to make it sweeter.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600" alt="Baker at work">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="container">
+        <h2 class="section-title">Our Signature Treats</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Cake">
+                <h3>Velvet Dream</h3>
+                <p>Rs.1200.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1559622214-f8a9850965bb?w=400" alt="Donut">
+                <h3>Glazed Paradise</h3>
+                <p>Rs.150.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Tart">
+                <h3>Berry Tart</h3>
+                <p>Rs.180.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400" alt="Ice Cream">
+                <h3>Vanilla Cloud</h3>
+                <p>Rs.250.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400" alt="Waffle">
+                <h3>Honey Waffle</h3>
+                <p>Rs.450.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=400" alt="Macarons">
+                <h3>French Macarons</h3>
+                <p>Rs.600.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" alt="Cookie">
+                <h3>Choco Chip</h3>
+                <p>Rs.80.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=400" alt="Brownie">
+                <h3>Fudge Brownie</h3>
+                <p>Rs.220.00</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1514517604298-cf80e0fb7f1e?w=400" alt="Cupcake">
+                <h3>Rose Cupcake</h3>
+                <p>Rs.130.00</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="reservation" class="container">
+        <div class="res-video-wrapper">
+            <div class="res-video-box">
+                <video id="promo-video" autoplay muted loop playsinline>
+                    <source src="c:\Users\DELL 7490\Desktop\web page008\MY VDO.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <button id="audio-control">🔊 Play Sound</button>
+            </div>
+            <div class="res-form-box">
+                <h2>Book a Table</h2>
+                <form id="resForm">
+                    <input type="text" id="resName" placeholder="Your Name" required>
+                    <input type="date" required>
+                    <input type="time" required>
+                    <button type="submit" class="btn-submit">Confirm Booking</button>
+                </form>
+                <div id="resConfirm" class="hidden thanks-box">
+                    <h3>🎉 Reservation Confirmed!</h3>
+                    <p>We'll have your sweets ready.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-item">
+                    <h4>📍 Address</h4>
+                    <p>123 beach road, Colombo</p>
+                </div>
+                <div class="info-item">
+                    <h4>📞 Phone</h4>
+                    <p>+94 11 234 5678</p>
+                </div>
+                <div class="info-item">
+                    <h4>✉️ Email</h4>
+                    <p>tastybite99@gmail.com</p>
+                </div>
+                <div class="info-item">
+                    <h4>⏰ Opening Hours</h4>
+                    <p>Mon - Sat: 9:00 AM - 10:00 PM<br>Sunday: 10:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="map-box">
+                <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600" alt="Map Location" class="map-placeholder">
+            </div>
+        </div>
+    </section>
+
+    <section id="feedback" class="container">
+        <div class="glass-card" id="feedbackContent" style="background: var(--card); padding: 40px; border-radius: 30px; max-width: 600px; margin: 0 auto; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+            <h2 style="text-align:center;">Share Your Love</h2>
+            <div class="emoji-wrap">
+                <span class="emoji" onclick="rate(this)">😞</span>
+                <span class="emoji" onclick="rate(this)">😐</span>
+                <span class="emoji" onclick="rate(this)">😊</span>
+                <span class="emoji" onclick="rate(this)">🤩</span>
+                <span class="emoji" onclick="rate(this)">💖</span>
+            </div>
+            <textarea id="feedbackText" rows="4" placeholder="How was your experience?"></textarea>
+            <button class="btn-submit" onclick="submitFeedback()">Submit Feedback</button>
+        </div>
+        <div id="feedbackThanks" class="hidden thanks-box">
+            <h1 style="font-size: 4rem;">🧁</h1>
+            <h2>Thank You So Much!</h2>
+            <p>Your feedback makes Tasty Bite sweeter.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Tasty Bite Delights. All sweets reserved.</p>
+    </footer>
+
+    <script>
+        // 1. Toggle Mode
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // 2. Audio Control
+        const video = document.getElementById('promo-video');
+        const audioBtn = document.getElementById('audio-control');
+
+        audioBtn.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                audioBtn.innerText = "🔇 Mute Sound";
+            } else {
+                video.muted = true;
+                audioBtn.innerText = "🔊 Play Sound";
+            }
+        });
+
+        // 3. Reservation Confirmation
+        document.getElementById('resForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.classList.add('hidden');
+            document.querySelector('.res-form-box h2').classList.add('hidden');
+            document.getElementById('resConfirm').classList.remove('hidden');
+        });
+
+        // 4. Feedback Logic
+        function rate(el) {
+            document.querySelectorAll('.emoji').forEach(e => e.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function submitFeedback() {
+            const text = document.getElementById('feedbackText').value;
+            const selectedEmoji = document.querySelector('.emoji.selected');
+            if (!selectedEmoji || text.trim() === "") {
+                alert("Please select an emoji and write a review!");
+                return;
+            }
+            document.getElementById('feedbackContent').classList.add('hidden');
+            document.getElementById('feedbackThanks').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
